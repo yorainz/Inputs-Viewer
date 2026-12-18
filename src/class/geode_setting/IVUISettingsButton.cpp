@@ -73,9 +73,19 @@ protected:
     void onCommit() override {}
     void onResetToDefault() override {}
 
-    void onButton(CCObject*) {
-        SettingsLayer::create(LevelSettingsType::Classic, false)->show();
+void onButton(CCObject*) {
+    log::info("Display Settings button clicked!");
+
+    auto popup = SettingsLayer::create(LevelSettingsType::Classic, false);
+
+    if (!popup) {
+        log::error("Failed to create Display Settings!");
+        return;
     }
+
+    log::info("Display Settings popup created!");
+    popup->show();
+}
 protected:
     CCMenuItemSpriteExtra* m_button{};
     CCLabelBMFont* m_disableText{};
