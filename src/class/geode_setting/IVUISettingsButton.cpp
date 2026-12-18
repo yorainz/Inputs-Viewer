@@ -63,7 +63,12 @@ protected:
         } else {
             auto sprite = ButtonSprite::create("Open", "bigFont.fnt", "GJ_button_05.png");
             sprite->setScale(0.5f);
-            m_button = CCMenuItemSpriteExtra::create(sprite, this, menu_selector(UISettingsButtonSettingNodeV3::onButton));
+            m_button = CCMenuItemExt::createSpriteExtra(sprite, [](CCMenuItemSpriteExtra*) {
+		auto popup = SettingsLayer::create(LevelSettingsType::Classic, false);
+		if (popup) {
+			popup->show();
+    }
+});
 
             this->getButtonMenu()->addChildAtPosition(m_button, Anchor::Center);
         }
